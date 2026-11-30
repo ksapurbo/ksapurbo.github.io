@@ -38,6 +38,7 @@
   "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Dhaka" },
   "sameAs": [
     "https://www.linkedin.com/in/apurbo-krishna-saha",
+    "https://github.com/ksapurbo",
     "https://www.theigc.org/people/apurbo-krishna-saha"
   ]
 }
@@ -183,17 +184,6 @@
   .h2.article-title { font-size: 22px; }
   .article-title { position: relative; padding-bottom: 7px; margin-bottom: 30px; }
   .article-title::after { content: ""; position: absolute; bottom: 0; left: 0; width: 30px; height: 3px; background: var(--text-gradient-yellow); border-radius: 3px; }
-
-  /* content cards */
-  .content-card {
-    position: relative;
-    background: var(--border-gradient-onyx);
-    padding: 20px 15px 15px;
-    border-radius: 14px;
-    box-shadow: var(--shadow-2);
-    z-index: 1;
-  }
-  .content-card::before { content: ""; position: absolute; inset: 1px; background: var(--bg-gradient-jet); border-radius: inherit; z-index: -1; }
 
   /* ───────── MAIN / SIDEBAR ───────── */
   main { margin: 78px 12px 24px; min-width: 259px; }
@@ -346,7 +336,6 @@
   }
   .chip::before { content: ""; position: absolute; inset: 1px; background: var(--bg-gradient-jet); border-radius: inherit; z-index: -1; }
   .chip:hover { color: var(--accent); }
-  .chip--primary { color: var(--white-2); font-weight: var(--fw-400); }
 
   /* ───────── TIMELINE (Resume) ───────── */
   .timeline { margin-bottom: 30px; }
@@ -378,11 +367,17 @@
   .pub-link ion-icon { display: inline-block; }
   .pub-link:hover { text-decoration: underline; }
 
-  /* ───────── SKILLS ───────── */
-  .skills-group { margin-bottom: 20px; }
-  .skills-group .h4 { margin-bottom: 12px; font-weight: var(--fw-500); }
-  .skills-card { padding: 22px 20px; }
-  .skills-card + .skills-card { margin-top: 20px; }
+  /* ───────── SHOWCASE ───────── */
+  .showcase-intro { font-size: var(--fs-6); font-weight: var(--fw-300); line-height: 1.7; margin-bottom: 25px; }
+  .project-list { display: grid; grid-template-columns: 1fr; gap: 20px; margin-bottom: 30px; }
+  .project { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 22px 20px; }
+  .project-info { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+  .project .pub-title { overflow-wrap: anywhere; }
+  .project .pub-link { margin-top: auto; }
+  .project-status { color: var(--accent); border: 1px solid var(--jet); border-radius: 20px; padding: 2px 12px; font-size: var(--fs-8); }
+    .project-media { align-self: center; width: 100%; border: 1px solid var(--jet); border-radius: 10px; overflow: hidden; }
+  .project-media a { display: block; }
+  .project-media img, .project-media video { display: block; width: 100%; height: auto; }
 
   /* ───────── CONTACT ───────── */
   .contact-intro { font-size: var(--fs-6); font-weight: var(--fw-300); line-height: 1.7; margin-bottom: 30px; }
@@ -456,12 +451,11 @@
     .navbar-list { gap: 20px; }
     .navbar-link { --fs-8: 14px; }
     .theme-btn { padding: 20px 7px; }
-    .content-card { padding: 25px 30px 30px; }
     .timeline-list { margin-left: 65px; }
     .timeline-item:not(:last-child)::before { left: -40px; }
     .timeline-item::after { height: 8px; width: 8px; left: -43px; }
     .pub-body { padding: 28px 30px; }
-    .skills-card { padding: 28px 30px; }
+    .project { padding: 28px 30px; }
     .input-wrapper { gap: 30px; margin-bottom: 30px; }
     .form-input { padding: 15px 20px; }
     textarea.form-input { margin-bottom: 30px; }
@@ -476,6 +470,7 @@
     .about-now { grid-template-columns: 1fr 1fr; gap: 25px; }
     .contact-links { grid-template-columns: 1fr 1fr; }
     .input-wrapper { grid-template-columns: 1fr 1fr; }
+    .project--media { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
     .form-btn { width: max-content; margin-left: auto; }
   }
 
@@ -556,7 +551,7 @@
       <button class="navbar-link active" data-nav-link>About</button>
       <button class="navbar-link" data-nav-link>Resume</button>
       <button class="navbar-link" data-nav-link>Research</button>
-      <button class="navbar-link" data-nav-link>Skills</button>
+      <button class="navbar-link" data-nav-link>Showcase</button>
       <button class="navbar-link" data-nav-link>Contact</button>
     </nav>
   </header>
@@ -578,6 +573,7 @@
         <p class="title">Research Analyst, BIDS</p>
         <ul class="social-list social-list--mini" aria-label="Links">
           <li class="social-item"><a href="https://www.linkedin.com/in/apurbo-krishna-saha" class="social-link" aria-label="LinkedIn" title="LinkedIn"><ion-icon name="logo-linkedin"></ion-icon></a></li>
+          <li class="social-item"><a href="https://github.com/ksapurbo" class="social-link" aria-label="GitHub" title="GitHub"><ion-icon name="logo-github"></ion-icon></a></li>
           <li class="social-item"><a href="https://www.theigc.org/people/apurbo-krishna-saha" class="social-link" aria-label="IGC profile" title="IGC profile"><ion-icon name="globe-outline"></ion-icon></a></li>
           <li class="social-item"><a href="https://www.flickr.com/photos/202867050@N02/" class="social-link" aria-label="Flickr" title="Flickr Photostream"><ion-icon name="camera-outline"></ion-icon></a></li>
           <li class="social-item"><a href="https://www.instagram.com/ksapurbo/" class="social-link" aria-label="Instagram" title="Instagram Profile"><ion-icon name="logo-instagram"></ion-icon></a></li>
@@ -630,6 +626,7 @@
 
       <ul class="social-list social-list--full">
         <li class="social-item"><a href="https://www.linkedin.com/in/apurbo-krishna-saha" class="social-link" aria-label="LinkedIn" title="LinkedIn"><ion-icon name="logo-linkedin"></ion-icon></a></li>
+        <li class="social-item"><a href="https://github.com/ksapurbo" class="social-link" aria-label="GitHub" title="GitHub"><ion-icon name="logo-github"></ion-icon></a></li>
         <li class="social-item"><a href="https://www.theigc.org/people/apurbo-krishna-saha" class="social-link" aria-label="IGC profile" title="IGC profile"><ion-icon name="globe-outline"></ion-icon></a></li>
         <li class="social-item"><a href="https://www.flickr.com/photos/202867050@N02/" class="social-link" aria-label="Flickr" title="Flickr Photostream"><ion-icon name="camera-outline"></ion-icon></a></li>
         <li class="social-item"><a href="https://www.instagram.com/ksapurbo/" class="social-link" aria-label="Instagram" title="Instagram Profile"><ion-icon name="logo-instagram"></ion-icon></a></li>
@@ -652,7 +649,7 @@
         <li><button class="navbar-link active" data-nav-link>About</button></li>
         <li><button class="navbar-link" data-nav-link>Resume</button></li>
         <li><button class="navbar-link" data-nav-link>Research</button></li>
-        <li><button class="navbar-link" data-nav-link>Skills</button></li>
+        <li><button class="navbar-link" data-nav-link>Showcase</button></li>
         <li><button class="navbar-link" data-nav-link>Contact</button></li>
         <li><button class="theme-btn" id="themeBtn" data-theme-toggle aria-label="Switch to light theme" title="Light"><ion-icon class="theme-icon" name="sunny-outline"></ion-icon></button></li>
       </ul>
@@ -700,7 +697,7 @@
       </section>
 
       <section class="service">
-        <h3 class="h3 service-title">Research Interests</h3>
+        <h3 class="h3 service-title">My Research Interests</h3>
         <ul class="chip-list">
           <li class="chip">Macroeconomics &amp; Growth</li>
           <li class="chip">Microeconometrics</li>
@@ -710,6 +707,18 @@
           <li class="chip">Applied Econometrics</li>
           <li class="chip">Economic Forecasting</li>
           <li class="chip">Application of Machine Learning (ML) in Economics</li>
+        </ul>
+      </section>
+
+      <section class="service">
+        <h3 class="h3 service-title">What I work with</h3>
+        <ul class="chip-list">
+          <li class="chip">R</li>
+          <li class="chip">Python</li>
+          <li class="chip">Stata</li>
+          <li class="chip">QGIS &amp; PyQGIS</li>
+          <li class="chip">MySQL</li>
+          <li class="chip">LaTeX</li>
         </ul>
       </section>
     </article>
@@ -825,48 +834,37 @@
       </ul>
     </article>
 
-    <!-- ───── SKILLS ───── -->
-    <article class="skills" data-page="skills">
-      <header><h2 class="h2 article-title">Skills</h2></header>
+    <!-- ───── SHOWCASE ───── -->
+    <article class="showcase" data-page="showcase">
+      <header><h2 class="h2 article-title">Showcase</h2></header>
 
-      <div class="content-card skills-card">
-        <div class="skills-group">
-          <h4 class="h4">Statistical Tools</h4>
-          <ul class="chip-list">
-            <li class="chip chip--primary">R</li><li class="chip chip--primary">Python</li><li class="chip chip--primary">Stata</li><li class="chip">Excel</li>
-          </ul>
-        </div>
-        <div class="skills-group">
-          <h4 class="h4">Geospatial Analysis</h4>
-          <ul class="chip-list"><li class="chip">QGIS</li><li class="chip chip--primary">PyQGIS</li></ul>
-        </div>
-        <div class="skills-group">
-          <h4 class="h4">Database Management</h4>
-          <ul class="chip-list"><li class="chip">MySQL</li></ul>
-        </div>
-        <div class="skills-group" style="margin-bottom:0;">
-          <h4 class="h4">Research Tools</h4>
-          <ul class="chip-list">
-            <li class="chip chip--primary">LaTeX</li><li class="chip">MS Office Suite</li><li class="chip">Google Workspace</li><li class="chip">Zotero</li><li class="chip">Mendeley</li>
-          </ul>
-        </div>
-      </div>
+      <p class="showcase-intro">A selection of my works: codes and visualizations.</p>
 
-      <div class="content-card skills-card">
-        <div class="skills-group">
-          <h4 class="h4">Econometric Methods</h4>
-          <ul class="chip-list">
-            <li class="chip">Regression Analysis</li><li class="chip">Time Series</li><li class="chip">Event Analysis</li><li class="chip">Panel Data</li>
-            <li class="chip">Propensity Score Matching</li><li class="chip">Difference-in-Differences</li><li class="chip">Causal Inference</li>
-          </ul>
-        </div>
-        <div class="skills-group" style="margin-bottom:0;">
-          <h4 class="h4">Research Methods</h4>
-          <ul class="chip-list">
-            <li class="chip">Economic Modelling</li><li class="chip">Data Cleaning</li><li class="chip">Policy Analysis</li><li class="chip">Literature Review</li><li class="chip">Academic Writing</li>
-          </ul>
-        </div>
-      </div>
+      <ul class="project-list">
+
+        <li class="pub-item">
+          <div class="project project--media">
+            <div class="project-info">
+              <div class="pub-meta"><span class="project-status">QGIS</span><span>2026</span></div>
+              <h4 class="pub-title">Harmonising Bangladesh's District Boundaries, 1972–2026</h4>
+              <p class="pub-detail">I adjusted district shapefiles to reconstruct Bangladesh's 19-district structure of 1972, creating a consistent geographic framework for district-level comparisons through 2026.</p>
+              <div class="pub-tags"><span class="pub-tag">PyQGIS</span><span class="pub-tag">Shapefiles</span><span class="pub-tag">Boundary Harmonisation</span></div>
+              <a class="pub-link" href="https://github.com/ksapurbo/">Repo Link will be added soon.<ion-icon name="arrow-forward-outline"></ion-icon></a>
+            </div>
+	    <div class="project-media">
+  		<video src="showcase/bgd_old_new_district.mp4" autoplay muted loop playsinline controls
+         preload="metadata" aria-label="Districts of Bangladesh"></video>
+	    </div>
+          </div>
+        </li>
+
+      </ul>
+
+      <p class="showcase-intro">More projects coming soon.</p>
+
+      <a class="pub-link" href="https://github.com/ksapurbo">
+        <ion-icon name="logo-github"></ion-icon> View my GitHub profile
+      </a>
     </article>
 
     <!-- ───── CONTACT ───── -->
@@ -984,7 +982,7 @@ window.addEventListener('resize', () => { if (window.innerWidth >= 1024) closeMe
 navLinks.forEach(l => l.addEventListener('click', () => showPage(l.textContent.trim().toLowerCase(), true)));
 
 // Support the old anchor links (#about, #research, #contact …) and deep-linking
-const legacy = { background: 'resume' };
+const legacy = { background: 'resume', skills: 'about', code: 'showcase', codes: 'showcase' };
 function fromHash() {
   const h = (location.hash || '').replace('#', '').toLowerCase();
   if (h) showPage(legacy[h] || h, false);
