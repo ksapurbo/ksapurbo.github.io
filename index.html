@@ -1014,7 +1014,8 @@ window.addEventListener('popstate', () => {
   if (!location.hash) showPage(location.pathname.replace(/\//g, '') || 'about', false);
 });
 
-const p = new URLSearchParams(location.search).get('p');
+const p = sessionStorage.getItem('page');
+sessionStorage.removeItem('page');
 if (p) showPage(p, true); else fromHash();
 
 /* ── Theme: follows the browser/OS setting by default; a manual toggle is remembered ── */
