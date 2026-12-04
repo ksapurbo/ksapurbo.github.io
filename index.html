@@ -786,9 +786,24 @@
 	<li class="pub-item">
 	  <div class="pub-body">
 	    <div class="pub-meta"><span>Conference Paper</span><span class="dot"></span><time>2026</time></div>
+	    <h4 class="pub-title">Escaping the Middle-Income Trap: Cross-Country Evidence and a Growth Strategy for Bangladesh</h4>
+	    <p class="pub-detail">
+	    Papri Das, Atonu Rabbani, <strong>Apurbo Krishna Saha</strong>, AK Enamul Haque<br>
+	    Paper presented at the Annual BIDS Conference on Development 2026, Bangladesh Institute of Development Studies (BIDS), Bangladesh
+	    </p>
+	    <div class="pub-tags"><span class="pub-tag">Stata</span><span class="pub-tag">Cross-country Analysis</span><span class="pub-tag">Panel Data</span></div>
+	    <div class="pub-links">
+	      <a class="pub-link" href="">Conference page <ion-icon name="arrow-forward-outline"></ion-icon></a>
+	      <a class="pub-link" href="">Abstract <ion-icon name="arrow-forward-outline"></ion-icon></a>
+	    </div>
+	  </div>
+	</li>
+	<li class="pub-item">
+	  <div class="pub-body">
+	    <div class="pub-meta"><span>Conference Paper</span><span class="dot"></span><time>2026</time></div>
 	    <h4 class="pub-title">Whose Market Tightens? Insight from Bangladesh’s Largest Online Job Portal</h4>
 	    <p class="pub-detail">
-	    Apurbo Krishna Saha, Bushra Chowdhury, Atonu Rabbani<br>
+	    <strong>Apurbo Krishna Saha</strong>, Bushra Chowdhury, Atonu Rabbani<br>
 	    Paper presented at the 5th East West Economics Research Conclave 2026, Department of Economics, East West University, Dhaka, Bangladesh
 	    </p>
 	    <div class="pub-tags"><span class="pub-tag">Python</span><span class="pub-tag">Joint Local Projections</span><span class="pub-tag">Randomisation</span></div>
@@ -803,7 +818,7 @@
 	    <div class="pub-meta"><span>Conference Paper</span><span class="dot"></span><time>2025</time></div>
 	    <h4 class="pub-title">Classifying Semantically Sparse Job Titles: A Methodological Assessment from Bangladesh</h4>
 	    <p class="pub-detail">
-	      Bushra Chowdhury*, Apurbo Krishna Saha*, Md. Amzad Hossain, Atonu Rabbani<br>
+	      Bushra Chowdhury*, <strong>Apurbo Krishna Saha*</strong>, Md. Amzad Hossain, Atonu Rabbani<br>
 	      Abstract Book of the International Conference on Applied Statistics and Data Science 2025, Institute of Statistical Research and Training (ISRT), University of Dhaka, Bangladesh · pp. 75–76<br>
 	      <em>* Co-first authors</em>
 	    </p>
@@ -819,7 +834,7 @@
             <div class="pub-meta"><span>Student Journal Paper</span><span class="dot"></span><time>2024</time></div>
             <h4 class="pub-title">Democracy’s Reflection: Exploring the Perceptions of University Students and Shaping the Future of Institutions in a Bangladeshi Context</h4>
             <p class="pub-detail">
-              Md. Ahad Al Azad Munem, Apurbo Krishna Saha<br>
+              Md. Ahad Al Azad Munem, <strong>Apurbo Krishna Saha</strong><br>
               Bangladesh Students’ Digest on Economics and Development (BSDED) · Vol. 5, Issue 1, pp. 11–24
             </p>
             <div class="pub-tags"><span class="pub-tag">Stata</span><span class="pub-tag">Primary Cross-sectional Data</span><span class="pub-tag">Econometric Analysis</span></div>
@@ -834,7 +849,7 @@
           <a class="pub-body" href="https://www.thedailystar.net/business/economy/news/the-job-market-speaks-are-we-listening-4260591">
             <div class="pub-meta"><span>Article</span><span class="dot"></span><span>The Daily Star · Star Business · Economy</span><span class="dot"></span><time datetime="2026-08-31">August 31, 2026</time></div>
             <h4 class="pub-title">The job market speaks. Are we listening?</h4>
-            <p class="pub-detail">Apurbo Krishna Saha, Bushra Chowdhury, Atonu Rabbani</p>
+            <p class="pub-detail"><strong>Apurbo Krishna Saha</strong>, Bushra Chowdhury, Atonu Rabbani</p>
             <span class="pub-link">Read full article <ion-icon name="arrow-forward-outline"></ion-icon></span>
           </a>
         </li>
@@ -965,7 +980,7 @@ function showPage(name, push) {
   if (!found) name = 'about';
   pages.forEach(p => p.classList.toggle('active', p.dataset.page === name));
   navLinks.forEach(l => l.classList.toggle('active', l.textContent.trim().toLowerCase() === name));
-  if (push) history.replaceState(null, '', '#' + name);
+  if (push) history.replaceState(null, '', name === 'about' ? '/' : '/' + name);
   closeMenu();
   window.scrollTo(0, 0);
 }
@@ -992,10 +1007,15 @@ navLinks.forEach(l => l.addEventListener('click', () => showPage(l.textContent.t
 const legacy = { background: 'resume', skills: 'about', code: 'showcase', codes: 'showcase' };
 function fromHash() {
   const h = (location.hash || '').replace('#', '').toLowerCase();
-  if (h) showPage(legacy[h] || h, false);
+  if (h) showPage(legacy[h] || h, true);
 }
 window.addEventListener('hashchange', fromHash);
-fromHash();
+window.addEventListener('popstate', () => {
+  if (!location.hash) showPage(location.pathname.replace(/\//g, '') || 'about', false);
+});
+
+const p = new URLSearchParams(location.search).get('p');
+if (p) showPage(p, true); else fromHash();
 
 /* ── Theme: follows the browser/OS setting by default; a manual toggle is remembered ── */
 const root = document.documentElement;
